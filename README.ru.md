@@ -20,6 +20,9 @@
     <a href="#faq">FAQ</a> &nbsp;·&nbsp;
     <a href="README.md"><b>English</b></a>
   </p>
+  <p>
+    <strong>Проблемы, сотрудничество, помощь:</strong> <a href="https://t.me/OGshizik">Telegram @OGshizik</a>
+  </p>
 </div>
 
 ---
