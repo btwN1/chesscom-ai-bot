@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local runtime data (never publish)
+settings.json
+yd_main/
+*.log
+*.tmp
+stockfish.exe
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+
+# Archives
+*.zip

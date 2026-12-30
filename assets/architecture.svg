@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="CHESS BOT architecture: Yandex Browser → Playwright → python-chess → Stockfish 19, with auto-recovery">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#100827"/>
+      <stop offset="0.6" stop-color="#080816"/>
+      <stop offset="1" stop-color="#05050d"/>
+    </linearGradient>
+    <linearGradient id="aline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9b6bff"/>
+      <stop offset="0.35" stop-color="#ff2e88"/>
+      <stop offset="0.7" stop-color="#22e6ff"/>
+      <stop offset="1" stop-color="#b6ff3b"/>
+    </linearGradient>
+    <linearGradient id="acard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161633"/>
+      <stop offset="1" stop-color="#0c0c1d"/>
+    </linearGradient>
+    <filter id="aglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="agrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+    <marker id="aarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8d8dbb"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="360" rx="18" fill="url(#abg)"/>
+  <rect width="1200" height="360" rx="18" fill="url(#agrid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- header -->
+  <text x="48" y="52" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#69e7ff">HOW A MOVE HAPPENS</text>
+  <text x="1152" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#8d8dbb">local only · no cloud</text>
+  <line x1="48" y1="68" x2="1152" y2="68" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- step 1 -->
+  <g>
+    <rect x="48" y="92" width="244" height="142" rx="16" fill="url(#acard)" stroke="#22e6ff" stroke-opacity="0.45"/>
+    <circle cx="72" cy="118" r="5" fill="#22e6ff"/>
+    <text x="88" y="123" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.2" fill="#f5f5ff">YANDEX BROWSER</text>
+    <text x="72" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c9c7ee">Your main profile, attached</text>
+    <text x="72" y="177" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c9c7ee">over CDP on port 9222.</text>
+    <text x="72" y="208" font-family="Consolas, monospace" font-size="12.5" fill="#69e7ff">chess.com/play/computer</text>
+  </g>
+
+  <line x1="300" y1="163" x2="328" y2="163" stroke="#8d8dbb" stroke-width="2" marker-end="url(#aarrow)"/>
+
+  <!-- step 2 -->
+  <g>
+    <rect x="336" y="92" width="244" height="142" rx="16" fill="url(#acard)" stroke="#9b6bff" stroke-opacity="0.5"/>
+    <circle cx="360" cy="118" r="5" fill="#9b6bff"/>
+    <text x="376" y="123" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.2" fill="#f5f5ff">PLAYWRIGHT + DOM</text>
+    <text x="360" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c9c7ee">Reads pieces, clocks and</text>
+    <text x="360" y="177" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c9c7ee">board geometry from the page.</text>
+    <text x="360" y="208" font-family="Consolas, monospace" font-size="12.5" fill="#c7a8ff">2 equal reads · both kings</text>
+  </g>
+
+  <line x1="588" y1="163" x2="616" y2="163" stroke="#8d8dbb" stroke-width="2" marker-end="url(#aarrow)"/>
+
+  <!-- step 3 -->
+  <g>
+    <rect x="624" y="92" width="244" height="142" rx="16" fill="url(#acard)" stroke="#ff2e88" stroke-opacity="0.45"/>
+    <circle cx="648" cy="118" r="5" fill="#ff2e88"/>
+    <text x="664" y="123" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.2" fill="#f5f5ff">PYTHON-CHESS</text>
+    <text x="648" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c9c7ee">Builds a legal FEN, checks</text>
+    <text x="648" y="177" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c9c7ee">turn and castling rights.</text>
+    <text x="648" y="208" font-family="Consolas, monospace" font-size="12.5" fill="#ff8cc0">no illegal snapshot → engine</text>
+  </g>
+
+  <line x1="876" y1="163" x2="904" y2="163" stroke="#8d8dbb" stroke-width="2" marker-end="url(#aarrow)"/>
+
+  <!-- step 4 -->
+  <g>
+    <rect x="912" y="92" width="240" height="142" rx="16" fill="url(#acard)" stroke="#b6ff3b" stroke-opacity="0.45"/>
+    <circle cx="936" cy="118" r="5" fill="#b6ff3b"/>
+    <text x="952" y="123" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.2" fill="#f5f5ff">STOCKFISH 19</text>
+    <text x="936" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c9c7ee">Skill 0–20, MultiPV 4, optional</text>
+    <text x="936" y="177" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c9c7ee">inaccuracy window ≤ 40 cp.</text>
+    <text x="936" y="208" font-family="Consolas, monospace" font-size="12.5" fill="#d6ff9a">human delay → mouse click</text>
+  </g>
+
+  <!-- feedback / reliability strip -->
+  <rect x="48" y="260" width="1104" height="62" rx="14" fill="#0b0b1c" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="72" y="297" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.4" fill="#8d8dbb">AUTO-RECOVERY</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#d9d8f5">
+    <circle cx="252" cy="292" r="4" fill="#b6ff3b"/>
+    <text x="264" y="297">failed click → retry, position never marked handled</text>
+    <circle cx="648" cy="292" r="4" fill="#22e6ff"/>
+    <text x="660" y="297">engine crash → auto-restart</text>
+    <circle cx="884" cy="292" r="4" fill="#ff2e88"/>
+    <text x="896" y="297">tab lost → reconnect</text>
+  </g>
+  <rect x="0" y="356" width="1200" height="4" fill="url(#aline)"/>
+</svg>
